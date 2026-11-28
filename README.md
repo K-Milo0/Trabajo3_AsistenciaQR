@@ -14,7 +14,7 @@ Paquete de entrega para la Unidad 3 de **WEB**, grupo **08**. Contiene informe e
 | Evidencia real en teléfono | `evidencia.md` | **Listo:** 6 JPEG integrados y Figura 4 del informe |
 | Medición propia | `medicion.md` | **Listo:** 10 repeticiones, promedio 266,5 ms |
 | RUT y fecha | Declaración de IA y portada | **Listos:** 21.136.922-1 · 27/11/2026 |
-| Enlace del video | portada del informe | **Pendiente:** debes grabarlo y compartirlo |
+| Enlace del video | portada del informe | **Listo:** https://youtu.be/WrY784R9USY |
 | Enlace del repositorio | portada del informe | **Pendiente:** debes subir `app/` y copiar la URL |
 
 ## Datos de la entrega
@@ -38,11 +38,11 @@ La medición propia es `Escaneo → registro visible`: 10 repeticiones en Huawei
 2. Configurar `app/.env.local` desde `app/.env.example`.
 3. Ejecutar `cd app && npm install && npx expo start`.
 4. Probar en teléfono; la evidencia y la medición ya están documentadas.
-5. Subir `app/` a un repositorio público y pegar la URL en la portada.
-6. Grabar el video (5–10 min) con voz humana y subirlo con acceso “cualquiera con el enlace”.
-7. Reemplazar los dos enlaces pendientes en `informe.html` y `diapositivas.html` con `personalizar.py` o a mano.
+5. Verificar que el video tenga acceso “cualquiera con el enlace” (el link ya está integrado).
+6. Subir `app/` o la carpeta completa a un repositorio público y pegar la URL en la portada.
+7. Reemplazar `PENDIENTE_REPO_URL` en `informe.html` y `diapositivas.html` con `personalizar.py` o a mano.
 8. Reexportar los PDF con `exportar-pdf.ps1`.
 
 ## Advertencia sobre datos inventados
 
-Este paquete **no inventa** capturas, mediciones ni enlaces. Capturas, RUT, fecha y medición fueron proporcionados y ya están integrados. Los únicos marcadores que faltan son `PENDIENTE_VIDEO_URL` y `PENDIENTE_REPO_URL`: no los envíes sin completarlos, porque la rúbrica exige ambos enlaces en la portada.
+Este paquete **no inventa** capturas, mediciones ni enlaces. Capturas, RUT, fecha, medición y link del video fueron proporcionados y ya están integrados. El único marcador que falta es `PENDIENTE_REPO_URL`: no lo envíes sin completarlo, porque la rúbrica exige el repositorio en la portada.

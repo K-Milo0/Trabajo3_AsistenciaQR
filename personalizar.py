@@ -14,7 +14,7 @@ BASE = Path(__file__).resolve().parent
 VALORES = {
     "PENDIENTE_RUT": "21.136.922-1",
     "PENDIENTE_FECHA": "27/11/2026",
-    "PENDIENTE_VIDEO_URL": None,
+    "PENDIENTE_VIDEO_URL": "https://youtu.be/WrY784R9USY",
     "PENDIENTE_REPO_URL": None,
     "PENDIENTE_MS": "266,5",
     "PENDIENTE_MIN_MAX": "115 / 1102",

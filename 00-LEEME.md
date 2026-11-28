@@ -1,6 +1,6 @@
 # 00 · LEEME antes de entregar
 
-Este paquete ya contiene datos reales de evidencia, medición, RUT y fecha. Solo faltan los enlaces públicos del video y del repositorio. No hay capturas ni mediciones inventadas.
+Este paquete ya contiene datos reales de evidencia, medición, RUT, fecha y enlace del video. Solo falta el enlace público del repositorio. No hay capturas ni mediciones inventadas.
 
 ## 1. Qué ya está listo
 
@@ -10,6 +10,7 @@ Este paquete ya contiene datos reales de evidencia, medición, RUT y fecha. Solo
 - Seis capturas JPEG integradas en `evidencia.md` y en la Figura 4 del informe.
 - Medición real de 10 repeticiones: promedio 266,5 ms, mínimo 115 ms, máximo 1102 ms, Huawei Nova 11 con wifi local.
 - Diapositivas y guion hablado de 7–8 minutos con la medición real.
+- Video integrado en la portada: https://youtu.be/WrY784R9USY.
 - Checklist y scripts de exportación/personalización.
 
 ## 2. Qué debes hacer tú
@@ -17,14 +18,14 @@ Este paquete ya contiene datos reales de evidencia, medición, RUT y fecha. Solo
 | # | Tarea | Dónde |
 | --- | --- | --- |
 | 1 | Confirmar que las claves de Firebase están en `app/.env.local` y que `app/firestore.rules` está publicado | consola Firebase |
-| 2 | Grabar video de 5–10 min con voz humana y compartirlo como “cualquiera con el enlace” | portada del informe |
-| 3 | Subir `app/` a GitHub y copiar la URL pública | portada del informe |
-| 4 | Reemplazar `PENDIENTE_VIDEO_URL` y `PENDIENTE_REPO_URL` y reexportar PDF | `personalizar.py`, `exportar-pdf.ps1` |
+| 2 | Verificar que el video tenga acceso “cualquiera con el enlace” abriendo el link en incógnito | https://youtu.be/WrY784R9USY |
+| 3 | Subir `app/` o la carpeta completa a GitHub y copiar la URL pública | portada del informe |
+| 4 | Reemplazar `PENDIENTE_REPO_URL` y reexportar PDF | `personalizar.py`, `exportar-pdf.ps1` |
 | 5 | Enviar el único PDF al correo y asunto indicados | `informe.pdf` |
 
-La evidencia, la medición, el RUT y la fecha ya están completados; no vuelvas a reemplazarlos.
+La evidencia, la medición, el RUT, la fecha y el link del video ya están completados; no vuelvas a reemplazarlos.
 
-## 3. Cómo reemplazar los enlaces pendientes
+## 3. Cómo reemplazar el enlace del repositorio
 
 Edita la sección `VALORES` de `personalizar.py` y ejecuta:
 
@@ -34,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File .\exportar-pdf.ps1 -Html informe.html -
 powershell -ExecutionPolicy Bypass -File .\exportar-pdf.ps1 -Html diapositivas.html -Pdf diapositivas.pdf -ExpectedPages 9 -MinBytes 20000
 ```
 
-El script busca cadenas `PENDIENTE_*` y las cambia por tus valores reales. Los valores de RUT, fecha y medición ya están cargados; deja `None` los enlaces hasta que los tengas.
+El script busca cadenas `PENDIENTE_*` y las cambia por tus valores reales. RUT, fecha, medición y link del video ya están cargados; deja `PENDIENTE_REPO_URL` en `None` hasta que tengas la URL.
 
 ## 4. Orden de exportación
 

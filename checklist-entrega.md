@@ -37,7 +37,7 @@ Marca con `x` solo cuando esté realmente listo.
 - [ ] Voz humana, no lectura literal del documento.
 - [ ] Muestra la app funcionando en pantalla.
 - [ ] Acceso “cualquiera con el enlace” verificado cerrando sesión.
-- [ ] Link clickeable en la portada.
+- [x] Link clickeable en la portada: https://youtu.be/WrY784R9USY.
 
 ## Declaración de IA
 
@@ -52,6 +52,6 @@ Marca con `x` solo cuando esté realmente listo.
 
 - [ ] Para: c.munozs@utem.cl.
 - [ ] Asunto: `[WEB] U3 - Camilo Barra Saavedra`.
-- [ ] Sin marcadores pendientes en el PDF: solo faltan `PENDIENTE_VIDEO_URL` y `PENDIENTE_REPO_URL`.
+- [ ] Sin marcadores pendientes en el PDF: solo falta `PENDIENTE_REPO_URL`.
 - [ ] Adjunto único: `informe.pdf` (y el enlace del video dentro de la portada).
 - [ ] Enviado antes del viernes 27 de noviembre de 2026, 23:59.
