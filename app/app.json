@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Asistencia QR",
+    "slug": "asistencia-qr-utem",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "asistenciaqr",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "cl.utem.asistenciaqr"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "La app usa la cámara sólo para escanear el código QR de asistencia de la sesión.",
+          "microphonePermission": "Esta app no necesita micrófono.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ]
+    ],
+    "extra": {
+      "router": {}
+    }
+  }
+}

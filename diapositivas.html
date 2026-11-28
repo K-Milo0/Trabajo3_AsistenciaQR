@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diapositivas · T01 Control de asistencia por código QR</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #14263A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide {
+    width: 13.333in; height: 7.5in;
+    padding: .65in .8in .55in;
+    position: relative; overflow: hidden;
+    page-break-after: always;
+    background: linear-gradient(135deg, #F7FBFF 0%, #FFFFFF 55%);
+  }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { color: #0D63A5; font-weight: 800; letter-spacing: .12em; font-size: 14pt; }
+  h1 { font-size: 40pt; line-height: 1.1; margin: .25in 0 .2in; color: #0F2D48; }
+  h2 { font-size: 30pt; line-height: 1.1; margin: 0 0 .25in; color: #0F2D48; }
+  p { font-size: 17pt; line-height: 1.25; margin: 0 0 .16in; }
+  ul { font-size: 17pt; line-height: 1.25; padding-left: .4in; }
+  li { margin-bottom: .1in; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: .35in; margin-top: .2in; }
+  .card { border: 1.5pt solid #D4E3EF; border-radius: .12in; background: #fff; padding: .22in; }
+  .card b { color: #0D63A5; }
+  .pill { display: inline-block; background: #0D4F83; color: #fff; padding: .06in .15in; border-radius: .08in; font-size: 13pt; font-weight: 700; }
+  .flow { display: flex; align-items: center; gap: .12in; margin-top: .35in; }
+  .node { flex: 1; border: 1.5pt solid #0D63A5; border-radius: .1in; background: #fff; padding: .18in; text-align: center; font-size: 15pt; }
+  .node b { display: block; color: #0D4F83; }
+  .arrow { color: #0D63A5; font-weight: 900; font-size: 22pt; }
+  .foot { position: absolute; left: .8in; right: .8in; bottom: .28in; border-top: 1pt solid #DCE6EF; padding-top: .1in; display: flex; justify-content: space-between; font-size: 11pt; color: #72869A; }
+  .codebox { background: #0F2D48; color: #EAF4FD; border-radius: .1in; padding: .22in .28in; font-size: 15pt; line-height: 1.35; }
+  .warn { border-left: 5pt solid #F59E0B; background: #FFF7ED; padding: .18in .22in; }
+  .ok { border-left: 5pt solid #16A34A; background: #F0FDF4; padding: .18in .22in; }
+  .small { font-size: 14pt; color: #526A80; }
+  .num { font-size: 90pt; font-weight: 900; color: #DCEBFA; line-height: 1; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="kicker">WEB · UNIDAD 3 · GRUPO 08</div>
+  <h1>Control de asistencia<br>por código QR</h1>
+  <p><span class="pill">T01</span> React Native + Expo + Firestore</p>
+  <p>Camilo Barra Saavedra · RUT 21.136.922-1 · 27/11/2026</p>
+  <p class="small">Video: PENDIENTE_VIDEO_URL<br>Repositorio: PENDIENTE_REPO_URL</p>
+  <div class="foot"><span>Presentación · 7–8 minutos</span><span>1 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">EL PROBLEMA</div>
+  <h2>De la lista en papel al registro en vivo</h2>
+  <div class="cols">
+    <div class="card"><b>Hoy</b><ul><li>Hoja de papel o planilla.</li><li>Transcripción al final.</li><li>Errores y sin señal al estudiante.</li></ul></div>
+    <div class="card"><b>Propuesto</b><ul><li>QR con ventana de 5 minutos.</li><li>Escaneo desde el celular.</li><li>Listado que se actualiza solo.</li></ul></div>
+  </div>
+  <p style="margin-top:.25in"><b>Pregunta:</b> ¿se puede registrar más rápido con una prueba visible y exportable?</p>
+  <div class="foot"><span>T01 · Control de asistencia por QR</span><span>2 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">ALCANCE MÍNIMO</div>
+  <h2>Cuatro capacidades, cuatro pantallas</h2>
+  <div class="flow">
+    <div class="node"><b>Generar</b>QR + contador</div><div class="arrow">→</div>
+    <div class="node"><b>Escanear</b>Cámara + validación</div><div class="arrow">→</div>
+    <div class="node"><b>Asistentes</b>Lista en vivo</div><div class="arrow">→</div>
+    <div class="node"><b>Exportar</b>CSV</div>
+  </div>
+  <p style="margin-top:.3in">Se demuestra además: navegación, estado compartido, permiso en contexto y cuatro estados de carga.</p>
+  <div class="foot"><span>T01 · Control de asistencia por QR</span><span>3 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">ARQUITECTURA</div>
+  <h2>Una sola fuente de verdad</h2>
+  <div class="flow">
+    <div class="node"><b>Expo Router</b>Cuatro rutas</div><div class="arrow">↔</div>
+    <div class="node"><b>Context API</b>sesión + nombre</div><div class="arrow">↔</div>
+    <div class="node"><b>Firestore</b>onSnapshot</div>
+  </div>
+  <div class="cols" style="margin-top:.3in">
+    <div class="card"><b>Decisión</b><br>Firestore para el listado; Context solo para datos locales.</div>
+    <div class="card"><b>Alternativa descartada</b><br>Cámara nativa + WebSocket: más compleja y menos trazable.</div>
+  </div>
+  <div class="foot"><span>T01 · Control de asistencia por QR</span><span>4 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">PANTALLA 1 · DOCENTE</div>
+  <h2>Generar código QR</h2>
+  <div class="codebox">ASIST-UTEM | ID_SESIÓN | NONCE | EXPIRA</div>
+  <ul style="margin-top:.2in">
+    <li>La sesión guarda curso, estado, nonce y expiración.</li>
+    <li>El contador muestra los segundos restantes.</li>
+    <li><b>Rotar código</b> invalida capturas antiguas.</li>
+  </ul>
+  <div class="foot"><span>T01 · Control de asistencia por QR</span><span>5 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">PANTALLA 2 · ESTUDIANTE</div>
+  <h2>Escanear y validar</h2>
+  <div class="cols">
+    <div class="card"><b>Permiso en contexto</b><br>Primero explicamos; después pedimos cámara. Si se deniega, existe código manual.</div>
+    <div class="card"><b>Validaciones</b><br>Formato, sesión activa, ventana vigente, nonce actual y nombre con mínimo de 3 caracteres.</div>
+  </div>
+  <div class="ok" style="margin-top:.25in"><b>Medición:</b> desde onBarcodeScanned hasta el nombre visible, con performance.now().</div>
+  <div class="foot"><span>T01 · Control de asistencia por QR</span><span>6 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">PANTALLAS 3 Y 4</div>
+  <h2>Listado en vivo y exportación</h2>
+  <div class="cols">
+    <div class="card"><b>Asistentes</b><ul><li>onSnapshot sin recargar.</li><li>Orden por hora de registro.</li><li>Se cancela al salir.</li></ul></div>
+    <div class="card"><b>Exportar</b><ul><li>CSV: sesión;curso;nombre;registrado_en.</li><li>BOM para Excel en español.</li><li>Menú compartir del teléfono.</li></ul></div>
+  </div>
+  <p style="margin-top:.2in"><b>Cuatro estados:</b> cargando · vacío · listo · error con reintento.</p>
+  <div class="foot"><span>T01 · Control de asistencia por QR</span><span>7 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">VERIFICACIÓN</div>
+  <h2>Medición real y decisión argumentada</h2>
+  <div class="cols">
+    <div class="card"><b>Medición</b><br>Promedio de 10 repeticiones: <b>266,5 ms</b><br>Rango: 115–1102 ms · Huawei Nova 11 / wifi local.</div>
+    <div class="card"><b>Decisión</b><br>Nonce rotatable: evita que una captura compartida marque asistencia.</div>
+  </div>
+  <div class="warn" style="margin-top:.25in"><b>Datos verificables:</b> la evidencia se capturó en teléfono real y los diez valores están anotados en <i>medicion.md</i>. No se estimaron cifras.</div>
+  <div class="foot"><span>T01 · Control de asistencia por QR</span><span>8 / 9</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">CIERRE</div>
+  <h2>Logro y limitación</h2>
+  <div class="ok"><b>Logro</b><br>Ciclo completo: generar → escanear → listar → exportar, con permiso contextual y estados visibles.</div>
+  <div class="warn" style="margin-top:.2in"><b>Limitación</b><br>Sin Firebase Authentication; reglas de demostración. Siguiente paso: login institucional y cierre de ventana desde servidor.</div>
+  <p style="margin-top:.25in" class="small">Código: PENDIENTE_REPO_URL · Video: PENDIENTE_VIDEO_URL</p>
+  <div class="foot"><span>Camilo Barra Saavedra · Grupo 08</span><span>9 / 9</span></div>
+</section>
+
+</body>
+</html>

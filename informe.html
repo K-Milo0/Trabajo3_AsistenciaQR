@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe T01 · Control de asistencia por código QR</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #14263A;
+    font-size: 11pt;
+    line-height: 1.15;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 15mm 17mm 13mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+  .foot {
+    position: absolute; left: 17mm; right: 17mm; bottom: 6mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8.5pt; color: #72869A;
+    border-top: .4pt solid #DCE6EF; padding-top: 1.6mm;
+  }
+  .foot b { color: #0D4F83; }
+  h1 { font-size: 22pt; line-height: 1.1; margin: 0 0 6mm; color: #0F2D48; font-weight: 800; }
+  h2 { font-size: 15pt; line-height: 1.15; margin: 0 0 3mm; color: #0D4F83; font-weight: 800; }
+  h3 { font-size: 12pt; line-height: 1.15; margin: 4mm 0 1.5mm; color: #0F2D48; font-weight: 700; }
+  p { text-align: justify; margin: 0 0 3mm; }
+  .small { font-size: 9.5pt; line-height: 1.15; color: #526A80; }
+  .center { text-align: center; }
+  .block { border-left: 3pt solid #0D63A5; background: #F1F7FC; padding: 3mm 4mm; margin: 3mm 0; }
+  .tag { display: inline-block; background: #0D4F83; color: #fff; font-size: 9pt; padding: 1.2mm 2.5mm; font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .kv { border: .6pt solid #DCE6EF; border-radius: 2mm; padding: 3mm 4mm; background: #fff; }
+  .kv b { display: block; color: #0D63A5; font-size: 9pt; letter-spacing: .04em; }
+  table { width: 100%; border-collapse: collapse; margin: 2.5mm 0 1.5mm; font-size: 9.5pt; }
+  th { background: #0D4F83; color: #fff; font-weight: 700; text-align: left; }
+  th, td { border: .5pt solid #CBD8E4; padding: 1.8mm 2mm; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #F4F8FB; }
+  .caption { font-size: 9.5pt; font-weight: 700; color: #0F2D48; margin: 2mm 0 1mm; }
+  .source { font-size: 8.5pt; color: #72869A; margin: 0 0 3mm; }
+  .fig { border: .7pt solid #CBD8E4; border-radius: 2mm; background: #F8FBFD; padding: 4mm; margin: 3mm 0 2mm; }
+  .evidencia { display: flex; gap: 3mm; align-items: center; justify-content: center; }
+  .evidencia img { width: 48%; max-height: 48mm; object-fit: contain; border: .5pt solid #CBD8E4; background: #fff; }
+  .flujo { display: flex; align-items: stretch; gap: 2mm; }
+  .nodo { flex: 1; border: .7pt solid #0D63A5; border-radius: 1.6mm; background: #fff; padding: 2.4mm; text-align: center; font-size: 9.5pt; }
+  .nodo b { display: block; color: #0D4F83; font-size: 9.5pt; }
+  .flecha { align-self: center; color: #0D63A5; font-weight: 800; font-size: 12pt; }
+  ul { margin: 1mm 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; text-align: justify; }
+  .cover-top { border-bottom: 1.2pt solid #0D63A5; padding-bottom: 4mm; margin-bottom: 18mm; }
+  .cover-top b { color: #0D4F83; letter-spacing: .08em; font-size: 10pt; }
+  .cover-title { margin-top: 4mm; }
+  .cover-data { margin-top: 16mm; }
+  .cover-links { margin-top: 12mm; border-top: .7pt solid #DCE6EF; padding-top: 4mm; }
+  .cover-links a, a { color: #0D63A5; text-decoration: underline; }
+  .pendiente { color: #A04A00; font-weight: 700; }
+  .index-row { display: flex; align-items: baseline; border-bottom: .4pt dotted #CBD8E4; padding: 1.6mm 0; }
+  .index-row .nums { margin-left: auto; font-weight: 700; color: #0D4F83; }
+  .refs { font-size: 10.5pt; }
+  .refs p { text-indent: -8mm; padding-left: 8mm; margin-bottom: 2.4mm; }
+  .firma { border-top: .7pt solid #0D63A5; margin-top: 6mm; padding-top: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="page">
+  <div class="cover-top"><b>UNIVERSIDAD TECNOLÓGICA METROPOLITANA</b><br>ASIGNATURA WEB · UNIDAD 3 · GRUPO 08</div>
+  <div class="center cover-title">
+    <h1>Control de asistencia por código QR</h1>
+    <p style="font-size:13pt;color:#0D63A5;font-weight:700;">T01 · Prototipo móvil con React Native, Expo y Firestore</p>
+  </div>
+  <div class="cover-data grid2">
+    <div class="kv"><b>INTEGRANTE</b>Camilo Barra Saavedra</div>
+    <div class="kv"><b>RUT</b>21.136.922-1</div>
+    <div class="kv"><b>ASIGNATURA</b>WEB · Unidad 3 · Grupo 08</div>
+    <div class="kv"><b>FECHA</b>27/11/2026</div>
+  </div>
+  <div class="cover-links">
+    <p><b>Video de la demostración (5–10 min):</b><br><a href="PENDIENTE_VIDEO_URL" class="pendiente">PENDIENTE_VIDEO_URL</a></p>
+    <p><b>Repositorio público del código:</b><br><a href="PENDIENTE_REPO_URL" class="pendiente">PENDIENTE_REPO_URL</a></p>
+    <p class="small">Solo quedan pendientes los dos enlaces anteriores. La numeración de páginas comienza en la introducción.</p>
+  </div>
+  <div class="foot"><span>T01 · Control de asistencia por código QR</span><span><b>Portada</b></span></div>
+</section>
+
+<!-- ÍNDICE -->
+<section class="page">
+  <h1>Índice</h1>
+  <p class="small">El desarrollo se extiende por cinco páginas (2 a 6). Portada, índice, conclusión, declaración y bibliografía son secciones formales y no se contabilizan en ese límite.</p>
+  <div style="margin-top:8mm">
+    <div class="index-row"><span>Introducción</span><span class="nums">1</span></div>
+    <div class="index-row"><span>1. Planteamiento y alcance mínimo</span><span class="nums">2</span></div>
+    <div class="index-row"><span>2. Arquitectura y estado compartido</span><span class="nums">3</span></div>
+    <div class="index-row"><span>3. Implementación de las cuatro pantallas</span><span class="nums">4</span></div>
+    <div class="index-row"><span>4. Permisos, estados de carga y verificación</span><span class="nums">5</span></div>
+    <div class="index-row"><span>5. Medición, decisión técnica y exportación</span><span class="nums">6</span></div>
+    <div class="index-row"><span>Conclusión</span><span class="nums">7</span></div>
+    <div class="index-row"><span>Declaración de uso de IA generativa</span><span class="nums">8</span></div>
+    <div class="index-row"><span>Bibliografía</span><span class="nums">9</span></div>
+  </div>
+  <div class="block" style="margin-top:12mm">
+    <b>Cómo leer este documento.</b> Cada afirmación técnica se apoya en documentación oficial (Expo, Firebase y React) y se contrasta con el código incluido en el repositorio. Las tablas y figuras están numeradas y citadas en el texto.
+  </div>
+  <div class="foot"><span>T01 · Control de asistencia por código QR</span><span><b>Índice</b></span></div>
+</section>
+
+<!-- INTRODUCCIÓN · PÁGINA 1 -->
+<section class="page">
+  <h1>Introducción</h1>
+  <p>El control de asistencia en clases presenciales suele resolverse con listas en papel o planillas que el docente transcribe al final de la sesión. Ese procedimiento introduce tres problemas: pérdida de tiempo, errores de transcripción y ausencia de una señal visible para el estudiante de que su registro fue recibido. El trabajo T01 propone reemplazar esa cadena manual por un código QR de ventana acotada que se genera en el teléfono del docente y se escanea desde el teléfono de cada estudiante.</p>
+  <p>La solución se implementó con React Native y Expo, una opción coherente con los contenidos de la Unidad 3 porque permite acceder a la cámara, navegar entre pantallas y consumir un servicio en tiempo real sin mantener proyectos nativos separados (Expo, 2026a). El listado de asistentes se apoya en Cloud Firestore: cada escritura dispara un evento <i>onSnapshot</i> que actualiza la interfaz sin recargar (Google, 2026a). El estado local de la sesión se comparte entre pantallas mediante Context API (React, 2026a).</p>
+  <p>El objetivo de este informe es documentar el alcance, las decisiones y la verificación del prototipo. Se explica primero el problema y el alcance mínimo; después la arquitectura y el estado compartido; luego la implementación pantalla por pantalla; a continuación el manejo de permisos y los cuatro estados de carga; y finalmente la medición propia, la decisión de diseño más relevante y la exportación del registro. La conclusión explica qué se logró y qué queda pendiente para un despliegue real.</p>
+  <div class="block">
+    <b>Pregunta que guía el trabajo.</b> ¿Es posible registrar la asistencia de un curso en menos tiempo que una lista manual, manteniendo una prueba visible y exportable de la sesión, con herramientas vistas en la unidad?
+  </div>
+  <p>La respuesta se construye con evidencia de ejecución en teléfono, una medición repetida y una declaración explícita de los límites del prototipo. No se presentan datos simulados como reales: las capturas, los diez valores y el promedio fueron tomados en un Huawei Nova 11 con wifi local y se documentan en el paquete entregado.</p>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>1</b></span></div>
+</section>
+
+<!-- DESARROLLO 1 · PÁGINA 2 -->
+<section class="page">
+  <h2>1. Planteamiento y alcance mínimo</h2>
+  <p>La pauta exige cuatro capacidades: generación del código, escaneo, listado en vivo y exportación del registro. La Tabla 1 las relaciona con la pantalla que las implementa y con el resultado observable. El prototipo no agrega funciones externas al alcance: cada pantalla existe para demostrar una de esas capacidades y para hacer visible su estado.</p>
+  <div class="caption">Tabla 1. Alcance mínimo solicitado y pantalla que lo resuelve.</div>
+  <table>
+    <thead><tr><th>Requisito</th><th>Pantalla</th><th>Resultado observable</th></tr></thead>
+    <tbody>
+      <tr><td>Generación del QR</td><td>Generar código</td><td>QR vigente con sesión, nonce y contador de cinco minutos.</td></tr>
+      <tr><td>Escaneo</td><td>Escanear código</td><td>Nombre validado y confirmación visible en el dispositivo.</td></tr>
+      <tr><td>Listado en vivo</td><td>Asistentes en vivo</td><td>Nombres que aparecen sin recargar la pantalla.</td></tr>
+      <tr><td>Exportación</td><td>Exportar registro</td><td>CSV con sesión, curso, nombre y hora de registro.</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Fuente: elaboración propia a partir de la pauta T01 y del código del prototipo.</p>
+  <p>La Figura 1 resume el recorrido completo. El docente inicia la sesión y la app escribe los metadatos en Firestore. El estudiante lee el QR con <i>CameraView</i>, la app valida el contenido y escribe su nombre en una subcolección. Firestore devuelve el cambio a todos los clientes suscritos, de modo que el listado y la exportación leen la misma fuente.</p>
+  <div class="fig">
+    <div class="flujo">
+      <div class="nodo"><b>Docente</b>Genera sesión y QR</div><div class="flecha">→</div>
+      <div class="nodo"><b>Estudiante</b>Escanea y valida</div><div class="flecha">→</div>
+      <div class="nodo"><b>Firestore</b>Guarda asistente</div><div class="flecha">→</div>
+      <div class="nodo"><b>Listado</b>Se actualiza solo</div>
+    </div>
+  </div>
+  <div class="caption">Figura 1. Flujo de una sesión de asistencia, de la generación al listado.</div>
+  <p class="source">Fuente: elaboración propia. Referenciada en el párrafo anterior.</p>
+  <p>El alcance se mantuvo deliberadamente pequeño. No se implementó login, ni horarios, ni informe de atrasos: esas funciones pertenecen a un sistema de gestión académica y desplazarían la atención de los mecanismos exigidos. En cambio, sí se cuidaron los detalles que hacen demostrable el flujo: un identificador de sesión, una ventana de expiración, un nonce rotatable y una clave de registro que evita duplicados.</p>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>2</b></span></div>
+</section>
+
+<!-- DESARROLLO 2 · PÁGINA 3 -->
+<section class="page">
+  <h2>2. Arquitectura y estado compartido</h2>
+  <p>El prototipo separa tres responsabilidades. La interfaz vive en <i>app/</i> con Expo Router; el estado de la sesión y del nombre del estudiante vive en un proveedor de Context; y la persistencia remota vive en <i>src/services/</i>. Esa separación permite que cuatro pantallas distintas lean el mismo objeto de sesión sin pasar props manualmente, y que la suscripción a Firestore se cancele al salir de la pantalla.</p>
+  <p>La Figura 2 muestra las capas. El proveedor de Context no guarda la lista de asistentes: esa lista pertenece a Firestore y se consulta con <i>query</i>, <i>orderBy</i> y <i>onSnapshot</i> (Google, 2026a; Google, 2026b). Mantener la lista fuera del Context evita duplicar fuentes de verdad y hace que el listado sea idéntico en el teléfono del docente y en el del estudiante.</p>
+  <div class="fig">
+    <div class="flujo">
+      <div class="nodo"><b>Pantallas</b>Generar · Escanear · Asistentes · Exportar</div><div class="flecha">↔</div>
+      <div class="nodo"><b>Context</b>sesión + nombre del estudiante</div><div class="flecha">↔</div>
+      <div class="nodo"><b>Firestore</b>sesiones + asistentes</div>
+    </div>
+  </div>
+  <div class="caption">Figura 2. Capas de la aplicación: navegación, estado compartido y persistencia.</div>
+  <p class="source">Fuente: elaboración propia a partir de React (2026b) y Google (2026a).</p>
+  <p>Expo Router resuelve la navegación entre pantallas con archivos: <i>index</i>, <i>generar</i>, <i>escanear</i>, <i>asistentes</i> y <i>exportar</i>. El layout raíz envuelve el Stack con <i>SesionProvider</i>, por lo que cualquier pantalla puede invocar <i>useSesion()</i>. React recomienda este patrón cuando varios componentes necesitan los mismos datos sin propagarlos por cada nivel (React, 2026b).</p>
+  <p>La Tabla 2 describe los datos compartidos y dónde se consumen. El nombre del estudiante se conserva entre la pantalla de escaneo y la confirmación; la sesión se conserva entre generación, listado y exportación. Si el usuario recarga la app, el estado local se pierde: otra limitación que se registra más adelante.</p>
+  <div class="caption">Tabla 2. Estado compartido mediante Context API.</div>
+  <table>
+    <thead><tr><th>Dato</th><th>Se escribe en</th><th>Se lee en</th></tr></thead>
+    <tbody>
+      <tr><td>sesión (id, curso, nonce, expira)</td><td>Generar código</td><td>Asistentes y Exportar</td></tr>
+      <tr><td>nombreAlumno</td><td>Escanear código</td><td>Validación y confirmación de escaneo</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Fuente: elaboración propia a partir del archivo src/context/SesionContext.jsx.</p>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>3</b></span></div>
+</section>
+
+<!-- DESARROLLO 3 · PÁGINA 4 -->
+<section class="page">
+  <h2>3. Implementación de las cuatro pantallas</h2>
+  <p>La Tabla 3 vincula cada pantalla con las llamadas que ejecuta. En generación, <i>crearSesion</i> produce un identificador de seis caracteres, guarda el curso y la hora de expiración con <i>serverTimestamp</i>, y dibuja el QR con <i>react-native-qrcode-svg</i>. El QR codifica un texto con prefijo, identificador, nonce y expiración; ese formato se valida al escanear.</p>
+  <div class="caption">Tabla 3. Pantallas y operaciones principales.</div>
+  <table>
+    <thead><tr><th>Pantalla</th><th>Operación principal</th><th>Validación</th></tr></thead>
+    <tbody>
+      <tr><td>Generar</td><td>crearSesion / rotarSesion</td><td>Sesión activa y contador de cinco minutos.</td></tr>
+      <tr><td>Escanear</td><td>registrarAsistencia</td><td>Formato, existencia, ventana, nonce y nombre.</td></tr>
+      <tr><td>Asistentes</td><td>suscribirAsistentes</td><td>Cancelación de la suscripción al salir.</td></tr>
+      <tr><td>Exportar</td><td>obtenerAsistentes / exportarCsv</td><td>Sesión existente y filas con hora.</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Fuente: elaboración propia a partir de los archivos app/ y src/services/.</p>
+  <p>En escaneo se usa <i>CameraView</i> con <i>barcodeScannerSettings</i> limitado al tipo <i>qr</i> y un manejador <i>onBarcodeScanned</i>, según la interfaz documentada por Expo (2026a). Un <i>ref</i> evita procesar dos veces el mismo payload mientras la primera escritura aún está en curso. Si la cámara está denegada, la pantalla ofrece un campo de código manual; así la demostración no se detiene por un permiso rechazado.</p>
+  <p>El listado usa una consulta ordenada por hora de registro y muestra el total de asistentes. La exportación arma un CSV delimitado por punto y coma, con marca BOM para que Excel en español interprete las tildes, y lo escribe en la carpeta de documentos del teléfono con la API de <i>File</i> de Expo (2026b). Luego lo entrega al menú compartir del sistema.</p>
+  <p>La navegación entre pantallas se realiza con <i>router.push</i> desde botones con área táctil mínima de 50 dp. Cada pantalla conserva su título en el Stack, de modo que el video puede mostrar claramente en cuál de las cuatro capacidades se encuentra el prototipo.</p>
+  <div class="block"><b>Decisión observada en código.</b> La clave del documento de asistente combina el nonce y el nombre normalizado, por lo que escanear dos veces el mismo QR no crea filas duplicadas.</div>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>4</b></span></div>
+</section>
+
+<!-- DESARROLLO 4 · PÁGINA 5 -->
+<section class="page">
+  <h2>4. Permisos, estados de carga y verificación</h2>
+  <p>El permiso de cámara se pide en contexto. Al entrar a la pantalla de escaneo, la app muestra primero una explicación: la cámara se usa solo para leer el QR, no se guardan imágenes y existe una alternativa manual. Recién después de que el usuario pulsa “Entendido” se llama al hook <i>useCameraPermissions</i>. Si el permiso fue denegado de forma permanente, se ofrece abrir Ajustes. Este flujo evita la solicitud sorpresa y se apoya en la API documentada por Expo (2026a).</p>
+  <div class="fig">
+    <div class="flujo">
+      <div class="nodo"><b>Entrar a escanear</b>Mostrar explicación</div><div class="flecha">→</div>
+      <div class="nodo"><b>Aceptar</b>Pedir permiso</div><div class="flecha">→</div>
+      <div class="nodo"><b>Granted</b>Activar cámara</div><div class="flecha">/</div>
+      <div class="nodo"><b>Denied</b>Código manual</div>
+    </div>
+  </div>
+  <div class="caption">Figura 3. Flujo de solicitud de permiso de cámara dentro de la pantalla.</div>
+  <p class="source">Fuente: elaboración propia a partir de Expo (2026a). Referenciada en el párrafo anterior.</p>
+  <p>Los cuatro estados de carga se implementan en un componente reutilizable y aparecen en generación, escaneo, listado y exportación. La Tabla 4 define cuándo se muestra cada uno y qué puede hacer el usuario. No se trata solo de un indicador: el estado <i>vacio</i> comunica que la app funciona pero todavía nadie marcó, y el estado <i>error</i> ofrece reintento.</p>
+  <div class="caption">Tabla 4. Cuatro estados exigidos por la pauta.</div>
+  <table>
+    <thead><tr><th>Estado</th><th>Condición</th><th>Interfaz</th></tr></thead>
+    <tbody>
+      <tr><td>cargando</td><td>Operación asíncrona en curso.</td><td>Mensaje “Cargando…” con región accesible.</td></tr>
+      <tr><td>vacio</td><td>Consulta exitosa sin documentos.</td><td>Explicación de que aún no hay registros.</td></tr>
+      <tr><td>listo</td><td>Hay sesión o registros.</td><td>Confirmación y datos visibles.</td></tr>
+      <tr><td>error</td><td>Fallo de red, reglas o validación.</td><td>Motivo del error y botón Reintentar.</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Fuente: elaboración propia a partir de src/components/EstadoAsync.jsx.</p>
+  <p>La verificación se realizó en tres niveles. Primero, se contrastaron las llamadas de código con la documentación oficial: <i>onSnapshot</i>, <i>query</i> y <i>orderBy</i> en Firebase, y <i>CameraView</i> en Expo. Segundo, se revisó que las suscripciones se cancelen con el retorno de <i>useEffect</i> y que los temporizadores del contador también se limpien. Tercero, se ejecutó el prototipo en un dispositivo real para capturar la evidencia y repetir la medición anotada en el archivo <i>medicion.md</i> del paquete.</p>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>5</b></span></div>
+</section>
+
+<!-- DESARROLLO 5 · PÁGINA 6 -->
+<section class="page">
+  <h2>5. Medición, decisión técnica y exportación</h2>
+  <p>La medición propia elegida es el tiempo entre la lectura del QR y la confirmación visible del registro en la interfaz. Se eligió ese intervalo porque es el que percibe el estudiante: incluye validación, escritura en Firestore y actualización de la pantalla. El instrumento es <i>performance.now()</i> en el dispositivo que escanea, con etiqueta <i>MEDICION_ESCANEO_A_REGISTRO</i> en consola. La Tabla 5 resume diez repeticiones reales realizadas en el mismo teléfono y red.</p>
+  <div class="caption">Tabla 5. Medición de escaneo a registro visible (diez repeticiones reales).</div>
+  <table>
+    <thead><tr><th>Indicador</th><th>Valor</th><th>Condición</th></tr></thead>
+    <tbody>
+      <tr><td>Promedio de 10 repeticiones</td><td>266,5 ms</td><td>Mismo teléfono y red.</td></tr>
+      <tr><td>Mínimo / máximo</td><td>115 / 1102 ms</td><td>Sin cambiar de dispositivo.</td></tr>
+      <tr><td>Dispositivo y red</td><td>Huawei Nova 11 · Wifi local</td><td>Registrado en medicion.md.</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Fuente: medición propia del 27/11/2026 registrada en medicion.md; instrumento en src/utils/medicion.js.</p>
+  <p>La decisión técnica más relevante fue usar un nonce rotatable dentro del QR en lugar de un código estático por sesión. Un código estático permite que un estudiante tome una captura y la comparta fuera de clase; con nonce, al rotar el código la captura antigua deja de ser válida. El costo es una validación adicional y la necesidad de que los estudiantes escaneen el código actual, pero el beneficio es una prueba de asistencia más difícil de falsificar en una demo académica. Se descartó la alternativa de cámara nativa con WebSocket por mayor complejidad y menor trazabilidad.</p>
+  <p>La exportación cierra el ciclo. La misma colección que alimenta el listado se consulta con <i>getDocs</i> y se escribe como CSV con columnas sesión, curso, nombre y hora ISO. El archivo queda en el dispositivo y se abre con el menú compartir; no se envía correo automáticamente para mantener el alcance y evitar credenciales de servidor. En el video se muestra la vista previa antes de compartir, de modo que se puede verificar que el contenido coincide con el listado.</p>
+  <p>Esta medición tiene límites: depende de la cobertura, del estado de Firestore y de la carga del dispositivo. Por eso se reporta el promedio y el rango, no un único valor aislado, y se anota la red utilizada. El objetivo no es comparar dispositivos, sino documentar una ejecución concreta y repetible.</p>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>6</b></span></div>
+</section>
+
+<!-- CONCLUSIÓN · PÁGINA 7 -->
+<section class="page">
+  <h1>Conclusión</h1>
+  <p>El prototipo cumplió el alcance mínimo de T01: genera un código QR con ventana de cinco minutos, lo escanea desde el teléfono, muestra los asistentes en tiempo real y exporta el registro en CSV. La navegación entre pantallas, el estado compartido, el permiso pedido en contexto y los cuatro estados de carga quedaron demostrados en código y en el video. La decisión de rotar el nonce fortalece el control, mientras que Firestore mantiene una sola fuente de verdad para el listado y la exportación.</p>
+  <div class="fig evidencia">
+    <img src="Codigo_QR-E2.jpeg" alt="Pantalla de generación de QR en un teléfono real">
+    <img src="Asistentes-E4.jpeg" alt="Listado de asistentes en vivo en un teléfono real">
+  </div>
+  <div class="caption">Figura 4. Evidencia real desde teléfono: generación del QR (izquierda) y listado en vivo (derecha).</div>
+  <p class="source">Fuente: capturas propias del prototipo. Referenciada en esta conclusión.</p>
+  <p>El trabajo también dejó límites claros. No hay Firebase Authentication, por lo que las reglas de seguridad son de demostración y no sirven para un despliegue real. El estado de la sesión se pierde al reiniciar la app, la ventana de validez depende de la hora guardada al crear la sesión y la exportación no valida identidad del estudiante: solo registra el nombre que escribe. Estos puntos no invalidan la demo, pero sí impiden presentarla como un sistema de asistencia definitivo.</p>
+  <p>Como siguiente paso se recomendaría agregar acceso con cuenta institucional, endurecer las reglas para que solo el docente pueda crear sesiones y cerrar la ventana desde el servidor con una Cloud Function. También sería útil guardar la sesión activa en almacenamiento local para recuperarla tras reiniciar, y sustituir el nombre libre por un identificador validado. Con esos cambios, el flujo probado aquí podría escalar a un curso real sin perder la simplicidad que lo hace demostrable.</p>
+  <div class="block">
+    <b>Limitación reconocida.</b> La evidencia y la medición son reales, pero corresponden a un solo dispositivo, una sola red y diez repeticiones: no permiten generalizar rendimiento. Antes de entregar deben publicarse el video y el repositorio, pegar sus URL en la portada y verificar el acceso público del enlace.
+  </div>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>7</b></span></div>
+</section>
+
+<!-- DECLARACIÓN IA · PÁGINA 8 -->
+<section class="page">
+  <h1>Declaración de uso de IA generativa</h1>
+  <p class="small">Declaración individual, de acuerdo con la pauta de la Unidad 3.</p>
+  <h3>1. Herramientas utilizadas</h3>
+  <p>OpenCode, con el modelo Big Pickle, como apoyo de redacción, estructura documental y revisión de código.</p>
+  <h3>2. Para qué se usó</h3>
+  <p>Se usó para organizar la estructura del informe y del guion, proponer el esqueleto de los archivos del prototipo, contrastar llamadas de APIs y revisar la coherencia entre requisitos, código y evidencia. También ayudó a preparar los scripts de exportación PDF y los marcadores de personalización.</p>
+  <h3>3. Qué NO se usó</h3>
+  <p>No se usó IA para inventar capturas de teléfono, inventar valores de medición, falsificar enlaces, redactar la firma ni reemplazar la verificación en documentación oficial. Tampoco se usó para generar la voz del video: la grabación es humana.</p>
+  <h3>4. Verificación realizada</h3>
+  <p>Se revisaron las páginas oficiales de Expo Camera y FileSystem, Firebase Firestore y React Context. Se comprobó que las firmas de <i>CameraView</i>, <i>useCameraPermissions</i>, <i>onSnapshot</i>, <i>query</i>, <i>orderBy</i> y <i>useContext</i> coinciden con el código implementado. Se revisó manualmente el flujo de datos, la limpieza de suscripciones y temporizadores, y el caudal de las secciones del informe. La evidencia se capturó en teléfono real y los diez valores de la medición se anotaron en <i>medicion.md</i>; solo quedan por verificar los enlaces públicos del video y del repositorio.</p>
+  <h3>5. Modificaciones realizadas</h3>
+  <p>El contenido sugerido fue editado para ajustarlo a la pauta T01, al caso individual y al estilo de la asignatura. Se corrigieron redacciones, se agregaron las seis fuentes verificadas, se numeraron tablas y figuras y se dejaron explícitos los límites del prototipo. Se revisó el código generado antes de incluirlo en el repositorio.</p>
+  <div class="firma">
+    <b>6. Firma</b>
+    <p>Camilo Barra Saavedra · RUT: 21.136.922-1<br>
+    Fecha: 27/11/2026</p>
+  </div>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>8</b></span></div>
+</section>
+
+<!-- BIBLIOGRAFÍA · PÁGINA 9 -->
+<section class="page">
+  <h1>Bibliografía</h1>
+  <div class="refs">
+    <p>Expo. (2026a). <i>Camera</i>. Documentación de Expo SDK 58. https://docs.expo.dev/versions/latest/sdk/camera/</p>
+    <p>Expo. (2026b). <i>FileSystem</i>. Documentación de Expo SDK 58. https://docs.expo.dev/versions/latest/sdk/filesystem/</p>
+    <p>Google. (2026a). <i>Listen for real-time updates with Cloud Firestore</i>. Firebase Documentation. https://firebase.google.com/docs/firestore/query-data/listen</p>
+    <p>Google. (2026b). <i>Order and limit data with Cloud Firestore</i>. Firebase Documentation. https://firebase.google.com/docs/firestore/query-data/order-limit-data</p>
+    <p>React. (2026a). <i>useContext</i>. React Reference. https://react.dev/reference/react/useContext</p>
+    <p>React. (2026b). <i>Passing data deeply with context</i>. React Learn. https://react.dev/learn/passing-data-deeply-with-context</p>
+  </div>
+  <div class="block" style="margin-top:12mm">
+    <b>Nota de estilo.</b> Las referencias siguen el formato APA 7 para documentación web institucional: autor corporativo, año entre paréntesis, título en cursiva y URL sin acceso porque el contenido es público y estable.
+  </div>
+  <div class="foot"><span>T01 · Camilo Barra Saavedra · Grupo 08</span><span><b>9</b></span></div>
+</section>
+
+</body>
+</html>
