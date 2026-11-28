@@ -1,6 +1,6 @@
 # 00 · LEEME antes de entregar
 
-Este paquete ya contiene datos reales de evidencia, medición, RUT, fecha y enlace del video. Solo falta el enlace público del repositorio. No hay capturas ni mediciones inventadas.
+Este paquete ya contiene datos reales de evidencia, medición, RUT, fecha, video y repositorio. No hay capturas, cifras ni enlaces inventados.
 
 ## 1. Qué ya está listo
 
@@ -11,6 +11,7 @@ Este paquete ya contiene datos reales de evidencia, medición, RUT, fecha y enla
 - Medición real de 10 repeticiones: promedio 266,5 ms, mínimo 115 ms, máximo 1102 ms, Huawei Nova 11 con wifi local.
 - Diapositivas y guion hablado de 7–8 minutos con la medición real.
 - Video integrado en la portada: https://youtu.be/WrY784R9USY.
+- Repositorio integrado en la portada: https://github.com/K-Milo0/Trabajo3_AsistenciaQR.
 - Checklist y scripts de exportación/personalización.
 
 ## 2. Qué debes hacer tú
@@ -19,13 +20,13 @@ Este paquete ya contiene datos reales de evidencia, medición, RUT, fecha y enla
 | --- | --- | --- |
 | 1 | Confirmar que las claves de Firebase están en `app/.env.local` y que `app/firestore.rules` está publicado | consola Firebase |
 | 2 | Verificar que el video tenga acceso “cualquiera con el enlace” abriendo el link en incógnito | https://youtu.be/WrY784R9USY |
-| 3 | Subir `app/` o la carpeta completa a GitHub y copiar la URL pública | portada del informe |
-| 4 | Reemplazar `PENDIENTE_REPO_URL` y reexportar PDF | `personalizar.py`, `exportar-pdf.ps1` |
+| 3 | Confirmar que el repositorio público contiene el commit final | https://github.com/K-Milo0/Trabajo3_AsistenciaQR |
+| 4 | Reexportar los PDF solo si cambias algún enlace | `exportar-pdf.ps1` |
 | 5 | Enviar el único PDF al correo y asunto indicados | `informe.pdf` |
 
-La evidencia, la medición, el RUT, la fecha y el link del video ya están completados; no vuelvas a reemplazarlos.
+La evidencia, la medición, el RUT, la fecha, el video y el repositorio ya están completados; no vuelvas a reemplazarlos.
 
-## 3. Cómo reemplazar el enlace del repositorio
+## 3. Si necesitas cambiar algún enlace
 
 Edita la sección `VALORES` de `personalizar.py` y ejecuta:
 
@@ -35,7 +36,7 @@ powershell -ExecutionPolicy Bypass -File .\exportar-pdf.ps1 -Html informe.html -
 powershell -ExecutionPolicy Bypass -File .\exportar-pdf.ps1 -Html diapositivas.html -Pdf diapositivas.pdf -ExpectedPages 9 -MinBytes 20000
 ```
 
-El script busca cadenas `PENDIENTE_*` y las cambia por tus valores reales. RUT, fecha, medición y link del video ya están cargados; deja `PENDIENTE_REPO_URL` en `None` hasta que tengas la URL.
+El script busca cadenas `PENDIENTE_*` y las cambia por tus valores reales. Ya no quedan marcadores: RUT, fecha, medición, video y repositorio están cargados en `personalizar.py`. Úsalo solo si reemplazas alguno de esos datos.
 
 ## 4. Orden de exportación
 

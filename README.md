@@ -15,7 +15,7 @@ Paquete de entrega para la Unidad 3 de **WEB**, grupo **08**. Contiene informe e
 | Medición propia | `medicion.md` | **Listo:** 10 repeticiones, promedio 266,5 ms |
 | RUT y fecha | Declaración de IA y portada | **Listos:** 21.136.922-1 · 27/11/2026 |
 | Enlace del video | portada del informe | **Listo:** https://youtu.be/WrY784R9USY |
-| Enlace del repositorio | portada del informe | **Pendiente:** debes subir `app/` y copiar la URL |
+| Enlace del repositorio | portada del informe | **Listo:** https://github.com/K-Milo0/Trabajo3_AsistenciaQR |
 
 ## Datos de la entrega
 
@@ -38,11 +38,11 @@ La medición propia es `Escaneo → registro visible`: 10 repeticiones en Huawei
 2. Configurar `app/.env.local` desde `app/.env.example`.
 3. Ejecutar `cd app && npm install && npx expo start`.
 4. Probar en teléfono; la evidencia y la medición ya están documentadas.
-5. Verificar que el video tenga acceso “cualquiera con el enlace” (el link ya está integrado).
-6. Subir `app/` o la carpeta completa a un repositorio público y pegar la URL en la portada.
-7. Reemplazar `PENDIENTE_REPO_URL` en `informe.html` y `diapositivas.html` con `personalizar.py` o a mano.
-8. Reexportar los PDF con `exportar-pdf.ps1`.
+5. Verificar que el video tenga acceso “cualquiera con el enlace” abriendo la URL en incógnito.
+6. Confirmar que el repositorio público contiene el código y el commit final.
+7. Reexportar los PDF con `exportar-pdf.ps1` si cambias algún enlace.
+8. Enviar solo `informe.pdf` al correo y asunto indicados.
 
 ## Advertencia sobre datos inventados
 
-Este paquete **no inventa** capturas, mediciones ni enlaces. Capturas, RUT, fecha, medición y link del video fueron proporcionados y ya están integrados. El único marcador que falta es `PENDIENTE_REPO_URL`: no lo envíes sin completarlo, porque la rúbrica exige el repositorio en la portada.
+Este paquete **no inventa** capturas, mediciones ni enlaces. Capturas, RUT, fecha, medición, video y repositorio fueron proporcionados y ya están integrados en portada y diapositivas. Queda verificar el acceso del video y enviar el PDF; no hay marcadores `PENDIENTE` en los documentos finales.

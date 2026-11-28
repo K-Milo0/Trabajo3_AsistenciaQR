@@ -5,7 +5,7 @@ Marca con `x` solo cuando esté realmente listo.
 ## Formato del informe
 
 - [ ] Un único PDF llamado `informe.pdf`.
-- [ ] Portada con título, integrante, asignatura, fecha, enlace del video y enlace del repositorio.
+- [x] Portada con título, integrante, asignatura, fecha, enlace del video y enlace del repositorio.
 - [ ] Índice con páginas correctas.
 - [ ] Introducción con numeración de página desde 1.
 - [ ] Desarrollo con **5 páginas exactas** (P1–P5 del PDF impreso).
@@ -25,7 +25,7 @@ Marca con `x` solo cuando esté realmente listo.
 - [ ] Estado compartido explicado e implementado.
 - [ ] Cuatro estados de carga visibles.
 - [ ] Código propio ejecutable incluido y con README.
-- [ ] Enlace público al repositorio en la portada.
+- [x] Enlace público al repositorio en la portada: https://github.com/K-Milo0/Trabajo3_AsistenciaQR.
 - [x] Evidencia real desde teléfono en `evidencia.md` (6 JPEG + Figura 4 del informe).
 - [x] Una medición propia real en `medicion.md` (10 repeticiones; promedio 266,5 ms).
 - [ ] Una decisión argumentada (nonce + Firestore) en el desarrollo.
@@ -52,6 +52,6 @@ Marca con `x` solo cuando esté realmente listo.
 
 - [ ] Para: c.munozs@utem.cl.
 - [ ] Asunto: `[WEB] U3 - Camilo Barra Saavedra`.
-- [ ] Sin marcadores pendientes en el PDF: solo falta `PENDIENTE_REPO_URL`.
+- [x] Sin marcadores pendientes en el PDF.
 - [ ] Adjunto único: `informe.pdf` (y el enlace del video dentro de la portada).
 - [ ] Enviado antes del viernes 27 de noviembre de 2026, 23:59.
